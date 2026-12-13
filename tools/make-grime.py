@@ -90,41 +90,41 @@ def panel(name, seed, w=720, h=560, corners=(1, 1, 1, 1), drips=5):
     soot = noise(rng, w, h, 150, 110)
     over(img, (.015, .02, .025), step(soot * .5 + corner * .75 + rim * .3, .5, 1.05) * .75)
     dust = noise(rng, w, h, 46, 36)
-    over(img, (.46, .45, .40), step(dust * .62 + corner * .42 + rim * .2, .66, 1.0) * .34)
+    over(img, (.46, .45, .40), step(dust * .62 + corner * .42 + rim * .2, .66, 1.0) * .2)
 
     # oil: dark glossy patches with a thin sheen on their rim
-    o = noise(rng, w, h, 90, 80, 3) * .55 + corner * .6
+    o = noise(rng, w, h, 90, 80, 3) * .50 + corner * .50
     oil = step(o, .74, .80)
     over(img, (.02, .018, .016), oil * .8)
     sheen = np.exp(-((o - .755) / .012) ** 2) * noise(rng, w, h, 60, 60, 2)
     over(img, (.42, .36, .26), sheen * .35)
 
     # rust: blooms from the corners and the rim, with a dark eaten core and a bright crust
-    r = noise(rng, w, h, 70, 52) * .64 + corner * .56 + rim * .22
+    r = noise(rng, w, h, 70, 52) * .50 + corner ** 1.6 * .62 + rim * .12
     fine = noise(rng, w, h, 7, 7, 3)
     grain = r + (fine - .5) * .34 + (noise(rng, w, h, 3, 3, 2) - .5) * .12
-    tone = np.stack([.27 + .22 * fine, .125 + .10 * fine, .06 + .04 * fine], -1)
-    over(img, tone, step(grain, .78, 1.0) * .85)
-    over(img, (.10, .045, .025), step(grain, .98, 1.05) * .85)
-    over(img, (.66, .34, .15), step(grain, .90, .95) * (1 - step(grain, .96, 1.02)) * step(fine, .62, .92) * .4)
+    tone = np.stack([.23 + .16 * fine, .13 + .09 * fine, .085 + .05 * fine], -1)
+    over(img, tone, step(grain, .80, 1.06) * .62)
+    over(img, (.10, .045, .025), step(grain, 1.0, 1.1) * .5)
+    over(img, (.66, .34, .15), step(grain, .90, .95) * (1 - step(grain, .96, 1.02)) * step(fine, .62, .92) * .2)
 
     # runs: rust water and oil that dripped down from the top edge
     for i in range(drips):
         cx = rng.choice([rng.uniform(.03, .22), rng.uniform(.74, .97)]) * w if i < drips - 1 else rng.uniform(.1, .9) * w
-        ln, wd = rng.uniform(.22, .72) * h, rng.uniform(3, 13)
+        ln, wd = rng.uniform(.22, .72) * h, rng.uniform(2, 7)
         wob = gaussian_filter(rng.normal(0, 1, h), 24) * 14
         t = np.clip(y / ln, 0, 1)
         prof = np.exp(-((x - cx - wob[:, None]) / (wd * (1 - .45 * t))) ** 2)
         a = prof * (1 - t) ** .7 * (y < ln) * (.55 + .45 * noise(rng, w, h, 5, 40, 2))
         col = (.36, .17, .07) if rng.random() < .65 else (.03, .025, .02)
-        over(img, col, a * rng.uniform(.75, 1))
+        over(img, col, a * rng.uniform(.28, .5))
         # bead at the end of the run
         bead = np.exp(-(((x - cx - wob[int(min(ln, h - 1))]) / (wd * .8)) ** 2 + ((y - ln * .93) / (wd * 1.7)) ** 2))
         over(img, col, bead * .4)
 
     # chipped paint along the rim: bare metal, lit from above and shadowed below
     c = noise(rng, w, h, 34, 20, 4) * .72 + rim ** 2 * .42 * noise(rng, w, h, 120, 120, 2) * 1.5 + corner ** 2 * .06
-    chip = step(c + (fine - .5) * .1, .93, .955)
+    chip = step(c + (fine - .5) * .1, 1.0, 1.025)
     shade = np.roll(chip, 2, 0) - chip
     metal = .20 + .20 * noise(rng, w, h, 50, 2, 3)
     over(img, (.0, .0, .0), np.clip(shade, 0, 1) * .8)
@@ -157,8 +157,8 @@ def paint(name, seed, w, h, amount=.5, heavy='right', clear=False):
 
     # grime rubbed into the paint
     g = noise(rng, w, h, h * 1.1, h * .5)
-    over(img, (.16, .12, .02), step(g * .6 + ramp * .28 + rim * .25, .56, 1.05) * .55)
-    over(img, (.30, .13, .02), step(noise(rng, w, h, 30, 26) * .6 + rim * .34 + ramp * .12, .72, .98) * .6)
+    over(img, (.16, .12, .02), step(g * .6 + ramp * .28 + rim * .25, .62, 1.1) * .3)
+    over(img, (.30, .13, .02), step(noise(rng, w, h, 30, 26) * .6 + rim * .34 + ramp * .12, .78, 1.05) * .3)
 
     # chips down to dark metal, with a primer-coloured lip
     n = noise(rng, w, h, h * .30, h * .22, 5)
@@ -183,12 +183,13 @@ def paint(name, seed, w, h, amount=.5, heavy='right', clear=False):
 
 
 if __name__ == '__main__':
-    panel('panel-1.webp', 11, corners=(.5, 1, .55, 1), drips=5)
-    panel('panel-2.webp', 24, corners=(1, .45, 1, .4), drips=4)
-    panel('panel-3.webp', 37, corners=(.4, .8, 1, .7), drips=6)
-    panel('panel-4.webp', 52, corners=(.9, .9, .3, .8), drips=3)
-    panel('panel-5.webp', 68, corners=(.6, .3, .9, 1), drips=5)
-    panel('panel-hero.webp', 83, 900, 1000, corners=(.75, 1, .9, .8), drips=8)
-    paint('paint-band.webp', 5, 1400, 110, .50, 'right')
-    paint('paint-tag.webp', 19, 420, 110, .60, 'both', clear=True)
-    paint('paint-stripe.webp', 31, 1400, 28, .56, 'even')
+    # one or two worn corners each; the rest of the plate is nearly clean
+    panel('panel-1.webp', 11, corners=(0, .95, .2, .45), drips=2)
+    panel('panel-2.webp', 24, corners=(.3, 0, .95, 0), drips=1)
+    panel('panel-3.webp', 37, corners=(0, .4, .2, .95), drips=2)
+    panel('panel-4.webp', 52, corners=(.9, .1, .4, 0), drips=1)
+    panel('panel-5.webp', 68, corners=(.1, .5, 0, .9), drips=2)
+    panel('panel-hero.webp', 83, 900, 1000, corners=(.2, .95, .3, .75), drips=3)
+    paint('paint-band.webp', 5, 1400, 110, .34, 'right')
+    paint('paint-tag.webp', 19, 420, 110, .34, 'both', clear=True)
+    paint('paint-stripe.webp', 31, 1400, 28, .38, 'even')

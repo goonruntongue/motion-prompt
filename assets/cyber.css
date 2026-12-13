@@ -37,7 +37,7 @@ main { overflow-x: clip; } /* the reticle runs past the page edge */
 
 /* A plate with cut corners: a thin lit edge, and worn metal inside it. */
 .hero-install, .tile-box, .steps li, .xnote, .ex {
-  --cut: 20px; --tex: url("cyber/panel-1.webp?3");
+  --cut: 20px; --tex: url("cyber/panel-1.webp?4");
   position: relative; isolation: isolate; border: 0; border-radius: 0; background: var(--edge);
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
 }
@@ -56,7 +56,7 @@ main { overflow-x: clip; } /* the reticle runs past the page edge */
 .logo:hover { color: var(--ye-t); }
 :root:not([data-theme="light"]) .logo { text-shadow: 0 0 12px rgba(252, 238, 10, .5); }
 .logo small { display: block; margin-top: 6px; font: 10px/1 var(--mono); letter-spacing: .14em; color: var(--cy); text-shadow: none; }
-.logo-mark { display: grid; place-items: center; width: 38px; height: 38px; background: url("cyber/paint-tag.webp?3") 100% 50% / 260% 100%, var(--ye); color: var(--on-ye); font-size: 18px; text-shadow: none; clip-path: polygon(0 0, 76% 0, 100% 24%, 100% 100%, 24% 100%, 0 76%); }
+.logo-mark { display: grid; place-items: center; width: 38px; height: 38px; background: url("cyber/paint-tag.webp?4") 100% 50% / 260% 100%, var(--ye); color: var(--on-ye); font-size: 18px; text-shadow: none; clip-path: polygon(0 0, 76% 0, 100% 24%, 100% 100%, 24% 100%, 0 76%); }
 .top-link { color: var(--cy); font-weight: 700; border-radius: 0; letter-spacing: .04em; }
 .top-link:hover { background: transparent; color: var(--ink); box-shadow: inset 0 -2px var(--pk); }
 .top-link[aria-current="page"] { background: transparent; box-shadow: inset 0 -2px var(--ye); }
@@ -84,7 +84,7 @@ h1, .f-h1 { text-wrap: balance; font-family: var(--tech); font-weight: 900; lett
 .jump { display: inline-block; margin-top: 30px; }
 .gallery-jump {
   display: inline-flex; align-items: center; gap: 34px; padding: 16px 26px 16px 28px; font-weight: 800; letter-spacing: .06em; text-decoration: none;
-  color: var(--on-ye); background: url("cyber/paint-tag.webp?3") center / 100% 100% no-repeat, var(--ye);
+  color: var(--on-ye); background: url("cyber/paint-tag.webp?4") center / 100% 100% no-repeat, var(--ye);
   clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 15px 100%, 0 calc(100% - 15px));
 }
 :root:not([data-theme="light"]) .jump { filter: drop-shadow(0 0 16px rgba(252, 238, 10, .42)); }
@@ -110,7 +110,7 @@ h1, .f-h1 { text-wrap: balance; font-family: var(--tech); font-weight: 900; lett
 .reticle .spin { transform-origin: 50% 50%; animation: spin 26s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.hero-install { --cut: 28px; --tex: url("cyber/panel-hero.webp?3"); display: block; padding: 30px 30px 34px; font: 16px/1.75 var(--font); letter-spacing: 0; color: var(--ink); }
+.hero-install { --cut: 28px; --tex: url("cyber/panel-hero.webp?4"); display: block; padding: 30px 30px 34px; font: 16px/1.75 var(--font); letter-spacing: 0; color: var(--ink); }
 .install { border: 0; border-radius: 0; background: none; padding: 0; }
 .install + .install { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line-strong); }
 .install-h { font-size: 17px; color: var(--cy); display: flex; align-items: center; gap: 10px; }
@@ -134,14 +134,14 @@ h1, .f-h1 { text-wrap: balance; font-family: var(--tech); font-weight: 900; lett
 .cp-stack { flex: none; padding: 5px 7px; border: 1px solid currentColor; font: 400 9px/1.25 var(--tech); letter-spacing: .06em; }
 .cp-slash { flex: none; width: 84px; height: 28px; transform: skewX(-30deg); background: repeating-linear-gradient(90deg, currentColor 0 8px, transparent 8px 16px); }
 .cp-block { flex: 1; min-width: 0; height: 52px; display: flex; align-items: center; padding: 0 34px; overflow: hidden; white-space: nowrap; color: #0a0a12; font: 400 clamp(17px, 2.5vw, 32px)/1 var(--tech);
-  background: url("cyber/paint-band.webp?3") center / 100% 100% no-repeat, var(--c); clip-path: polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%); }
+  background: url("cyber/paint-band.webp?4") center / 100% 100% no-repeat, var(--c); clip-path: polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%); }
 .cp-band .cp-chev { flex: none; width: 62px; height: 21px; color: var(--c); }
 :root[data-theme="light"] .cp-band .cp-chev { color: var(--ink); }
 .cp-meta { flex: none; font: 400 9px/1.5 var(--tech); letter-spacing: .08em; }
 .cp-meta b { display: block; font-weight: 400; font-size: 15px; line-height: 1.2; }
 .cp-check { flex: none; width: 84px; height: 28px; background: repeating-conic-gradient(var(--c) 0 25%, transparent 0 50%) 0 0 / 14px 14px; }
 :root[data-theme="light"] .cp-cy .cp-check { --c: #007886; }
-.cp-hazard { height: 14px; background: url("cyber/paint-stripe.webp?3") center / 100% 100% no-repeat, repeating-linear-gradient(135deg, var(--ye) 0 14px, #0a0a12 14px 28px); }
+.cp-hazard { height: 14px; background: url("cyber/paint-stripe.webp?4") center / 100% 100% no-repeat, repeating-linear-gradient(135deg, var(--ye) 0 14px, #0a0a12 14px 28px); }
 
 /* ---------- gallery ---------- */
 .gallery { margin-top: 26px; }
@@ -154,7 +154,7 @@ h1, .f-h1 { text-wrap: balance; font-family: var(--tech); font-weight: 900; lett
 .tools { background: var(--bg); border-block: 1px solid var(--cy); }
 .chip { border-radius: 0; border-color: var(--line-strong); font-size: 13px; padding: 6px 13px; background: var(--surface); }
 .chip:hover { border-color: var(--cy); color: var(--cy); }
-.chip[aria-pressed="true"], .chips-sub .chip[aria-pressed="true"] { border-color: var(--ye); color: var(--on-ye); font-weight: 700; box-shadow: none; background: url("cyber/paint-tag.webp?3") center / 100% 100% no-repeat, var(--ye); }
+.chip[aria-pressed="true"], .chips-sub .chip[aria-pressed="true"] { border-color: var(--ye); color: var(--on-ye); font-weight: 700; box-shadow: none; background: url("cyber/paint-tag.webp?4") center / 100% 100% no-repeat, var(--ye); }
 .chips-sub .chip { font-size: 12.5px; }
 .search { background: var(--field); border-color: var(--line-strong); }
 .search:focus-within { border-color: var(--cy); }
@@ -167,10 +167,10 @@ h1, .f-h1 { text-wrap: balance; font-family: var(--tech); font-weight: 900; lett
 
 .tiles { gap: 24px 20px; }
 .tile-box { --cut: 18px; --grime: .8; transition: none; }
-.tile-box:nth-child(5n+2) { --tex: url("cyber/panel-2.webp?3"); }
-.tile-box:nth-child(5n+3) { --tex: url("cyber/panel-3.webp?3"); }
-.tile-box:nth-child(5n+4) { --tex: url("cyber/panel-4.webp?3"); }
-.tile-box:nth-child(5n+5) { --tex: url("cyber/panel-5.webp?3"); }
+.tile-box:nth-child(5n+2) { --tex: url("cyber/panel-2.webp?4"); }
+.tile-box:nth-child(5n+3) { --tex: url("cyber/panel-3.webp?4"); }
+.tile-box:nth-child(5n+4) { --tex: url("cyber/panel-4.webp?4"); }
+.tile-box:nth-child(5n+5) { --tex: url("cyber/panel-5.webp?4"); }
 :root[data-theme="light"] .tile-box { --grime: .55; }
 :root[data-theme="light"] :is(.hero-install, .steps li, .xnote) { --grime: .36; }
 .tile-box:hover { --edge: var(--pk); }
@@ -193,7 +193,7 @@ h1, .f-h1 { text-wrap: balance; font-family: var(--tech); font-weight: 900; lett
 .btn:hover { border-color: var(--cy); color: var(--cy); }
 .btn:disabled:hover { color: inherit; }
 .btn.is-done { border-color: var(--ye); color: var(--ye-t); }
-.btn-main { border-color: var(--ye); color: var(--on-ye); font-weight: 800; background: url("cyber/paint-tag.webp?3") center / 100% 100% no-repeat, var(--ye); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+.btn-main { border-color: var(--ye); color: var(--on-ye); font-weight: 800; background: url("cyber/paint-tag.webp?4") center / 100% 100% no-repeat, var(--ye); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
 .btn-main:hover { border-color: var(--ye); color: var(--on-ye); filter: brightness(1.1); }
 .btn-main.is-done { border-color: var(--ye); color: var(--on-ye); }
 .btn-main:focus-visible, .gallery-jump:focus-visible { outline-color: #0a0a12; outline-offset: -5px; }
@@ -206,9 +206,9 @@ h1, .f-h1 { text-wrap: balance; font-family: var(--tech); font-weight: 900; lett
 .steps-in { position: relative; margin-top: 52px; }
 .steps { gap: 22px; margin-top: 0; }
 .steps li { --cut: 24px; padding: 30px 30px 36px; }
-.steps li:nth-child(1) { --tex: url("cyber/panel-3.webp?3"); }
-.steps li:nth-child(2) { --tex: url("cyber/panel-5.webp?3"); }
-.steps li:nth-child(3) { --tex: url("cyber/panel-2.webp?3"); }
+.steps li:nth-child(1) { --tex: url("cyber/panel-3.webp?4"); }
+.steps li:nth-child(2) { --tex: url("cyber/panel-5.webp?4"); }
+.steps li:nth-child(3) { --tex: url("cyber/panel-2.webp?4"); }
 .step-n { font: 400 46px/1 var(--seg); color: var(--ye-t); letter-spacing: 0; }
 :root:not([data-theme="light"]) .step-n { text-shadow: 0 0 14px rgba(252, 238, 10, .5); }
 .steps h3, .how-col h3 { color: var(--cy); }
@@ -219,7 +219,7 @@ h1, .f-h1 { text-wrap: balance; font-family: var(--tech); font-weight: 900; lett
 .foot { border-top: 0; background: var(--bg); }
 .foot a:hover { color: var(--cy); }
 .tray { background: var(--bg); border-top: 1px solid var(--cy); box-shadow: 0 -10px 34px rgba(0, 0, 0, .55); }
-.tray::before { content: ""; display: block; height: 7px; background: url("cyber/paint-stripe.webp?3") center / 100% 100%, repeating-linear-gradient(135deg, var(--ye) 0 9px, #0a0a12 9px 18px); }
+.tray::before { content: ""; display: block; height: 7px; background: url("cyber/paint-stripe.webp?4") center / 100% 100%, repeating-linear-gradient(135deg, var(--ye) 0 9px, #0a0a12 9px 18px); }
 .tray-list li { border-radius: 0; background: var(--surface); }
 .tray-n { background: var(--ye); color: var(--on-ye); }
 .detail { border: 1px solid var(--cy); border-radius: 0; background: var(--bg); }
@@ -233,7 +233,7 @@ h1, .f-h1 { text-wrap: balance; font-family: var(--tech); font-weight: 900; lett
 
 /* ---------- examples page ---------- */
 .f-hero .lead { margin-top: 24px; }
-.xnote { --tex: url("cyber/panel-4.webp?3"); padding: 26px 30px 28px; }
+.xnote { --tex: url("cyber/panel-4.webp?4"); padding: 26px 30px 28px; }
 .xnote-h { color: var(--cy); }
 .ex { --cut: 16px; --tex: none; padding: 20px; }
 .ex-author { color: var(--cy); }
