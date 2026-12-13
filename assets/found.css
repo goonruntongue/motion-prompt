@@ -48,3 +48,11 @@
   .f-more { padding-block: 56px 56px; }
   .f-more-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
 }
+
+/* Match the main library's cyberpunk visual system. */
+.f-hero { border-bottom: 1px solid var(--line-strong); }
+.f-h1 { text-shadow: 0 0 28px rgba(97,244,237,.09); }
+.xnote, .ex { border-radius: 2px; }
+.ex { border-color: var(--line); }
+.ex:hover { border-color: var(--accent); }
+.ex-lang { border-radius: 2px; color: var(--accent); }

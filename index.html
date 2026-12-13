@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motion Prompt｜AIに頼むための「名前」のライブラリ</title>
 <meta name="description" content="AIに何かを作ってもらうときに使う「名前」のライブラリです。モーショングラフィックス、カメラワーク、UIパーツ、LP・Webサイトの演出、写真の表現の名前に、動く見本・一言の意味・頼み方の例が付いています。MITライセンス。">
-<link rel="canonical" href="https://showheyohtaki.github.io/motion-prompt/">
+<link rel="canonical" href="https://goonruntongue.github.io/motion-prompt/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Motion Prompt">
 <meta property="og:title" content="Motion Prompt｜AIに頼むための「名前」のライブラリ">
 <meta property="og:description" content="AIを指揮するクリエイティブディレクターへ。モーショングラフィックス、カメラワーク、UIパーツ、LP・Webサイトの演出、写真の表現の名前を、動く見本つきで並べました。">
-<meta property="og:url" content="https://showheyohtaki.github.io/motion-prompt/">
+<meta property="og:url" content="https://goonruntongue.github.io/motion-prompt/">
 <meta property="og:image" content="https://showheyohtaki.github.io/motion-prompt/assets/og.png">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:locale:alternate" content="en_US">
@@ -30,14 +30,14 @@
   d.lang = l;
 })();
 </script>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=hud4">
 </head>
 <body>
 <a class="skip" href="#gallery" data-t="skip">見本の一覧へ移動</a>
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="logo" href="./" aria-label="Motion Prompt">Motion Prompt</a>
+    <a class="logo" href="./" aria-label="Motion Prompt"><span class="logo-mark" aria-hidden="true">M<span>▮</span></span><span>Motion Prompt<small>CREATIVE REFERENCE LIBRARY</small></span></a>
     <nav class="top-nav" aria-label="サイト内" data-t-attr="aria-label:navLabel">
       <a class="top-link top-how" href="#how" data-t="navHow">使い方</a>
       <a class="top-link" href="found.html" data-t="navFound">事例</a>
@@ -56,10 +56,13 @@
 
 <main>
   <section class="hero wrap" aria-labelledby="hero-h">
+    <div class="hud-label hud-label-top" aria-hidden="true"><span>◢◢◢</span><b>MOTION / PROMPT</b><small>CREATIVE ARCHIVE // 01</small><span>▰▰▰</span></div>
     <div class="hero-copy">
+      <div class="hero-index" aria-hidden="true"><span>CREATIVE SYSTEM / 01</span><span>● LIBRARY ONLINE</span></div>
       <p class="eyebrow" data-t="eyebrow">AIに頼むための「名前」のライブラリ</p>
       <h1 id="hero-h" data-t-html="h1">AIを<wbr>指揮する<wbr>クリエイティブ<wbr>ディレクターへ</h1>
       <p class="lead" data-t="lead">モーショングラフィックス、カメラワーク、UIパーツ、LP・Webサイトの演出、写真の表現の名前を、動く見本つきで並べました。プロンプトをコピーすれば、動きの仕様と参考実装も一緒に渡せます。</p>
+      <a class="gallery-jump" href="#gallery"><span data-t="searchLabel">見本を探す</span><span aria-hidden="true">↗</span></a>
       <dl class="facts">
         <div><dt data-t="factMoves">名前</dt><dd id="fact-count"></dd></div>
         <div><dt data-t="factPacks">パック</dt><dd id="fact-packs"></dd></div>
@@ -67,6 +70,8 @@
       </dl>
     </div>
     <div class="hero-install">
+      <div class="hardware-sticker sticker-main" aria-hidden="true"><span class="sticker-chevron">///</span><span><b>MOTION SYSTEM</b><small>CREATIVE / REFERENCE</small></span><strong>01</strong><span class="sticker-stripes">/////</span></div>
+      <div class="console-label" aria-hidden="true"><span>ACCESS / CONNECTION</span><span>▰ ▰ ▱</span></div>
       <div class="install">
         <h2 class="install-h" data-t="installSkillH">スキルで導入</h2>
         <p class="install-p" data-t="installSkillP">ターミナルで実行します。入れたあとは、AIに「motion-prompt のライブラリ出して」と頼むと、このギャラリーが開きます。選んで「AIに渡す」を押すと、AIに届きます。</p>
@@ -87,7 +92,7 @@
   </section>
 
   <section id="gallery" class="gallery" aria-labelledby="gallery-h">
-    <h2 id="gallery-h" class="sr" data-t="galleryH">見本の一覧</h2>
+    <div class="gallery-heading wrap"><div><span class="section-code" aria-hidden="true">02 / CREATIVE ARCHIVE</span><h2 id="gallery-h" data-t="galleryH">見本の一覧</h2></div><span class="hardware-sticker sticker-archive" aria-hidden="true"><span class="sticker-chevron">///</span><span><b>VISUAL ARCHIVE</b><small>SEARCH // SELECT // CREATE</small></span><strong>264</strong></span></div>
     <div class="tools">
       <div class="wrap tools-in">
         <div class="chips" id="packs" role="group" aria-label="パックで絞り込む" data-t-attr="aria-label:packFilterLabel"></div>
@@ -150,6 +155,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <p><strong>Motion Prompt</strong> · MIT License · <span data-t="author">作者</span> <span data-t="authorName">大滝昇平</span>（<a href="https://x.com/showheyohtaki" rel="noopener">@showheyohtaki</a>）</p>
+    <p class="fork-credit">This site is a customized fork of <a href="https://github.com/showheyohtaki/motion-prompt">Motion Prompt</a>.</p>
     <p class="foot-links">
       <a href="https://github.com/showheyohtaki/motion-prompt/blob/main/README.ja.md#なぜ作ったか" data-href-ja="https://github.com/showheyohtaki/motion-prompt/blob/main/README.ja.md#なぜ作ったか" data-href-en="https://github.com/showheyohtaki/motion-prompt#why-i-made-this" rel="noopener" data-t="whyLink">なぜ作ったか</a>
       <a href="https://github.com/showheyohtaki/motion-prompt/tree/main/packs" data-href-ja="https://github.com/showheyohtaki/motion-prompt/tree/main/packs" data-href-en="https://github.com/showheyohtaki/motion-prompt/tree/main/packs" rel="noopener" data-t="listLink">名前の一覧（GitHub）</a>
