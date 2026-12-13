@@ -21,20 +21,21 @@
 (function () {
   var d = document.documentElement, t = null, l = null;
   try { t = localStorage.getItem('mp-theme'); l = localStorage.getItem('mp-lang'); } catch (e) {}
-  if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+  d.setAttribute('data-theme', t === 'light' ? 'light' : 'dark'); /* this fork is dark unless the visitor chose light */
   if (l !== 'ja' && l !== 'en') l = /^ja\b/i.test(navigator.language || 'ja') ? 'ja' : 'en';
   d.lang = l;
 })();
 </script>
-<link rel="stylesheet" href="assets/site.css?v=hud4">
-<link rel="stylesheet" href="assets/found.css">
+<link rel="stylesheet" href="assets/site.css?v=cp7">
+<link rel="stylesheet" href="assets/found.css?v=cp7">
+<link rel="stylesheet" href="assets/cyber.css?v=cp7">
 </head>
 <body>
 <a class="skip" href="#list" data-t="skip">事例の一覧へ移動</a>
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="logo" href="./" aria-label="Motion Prompt"><span class="logo-mark" aria-hidden="true">M<span>✳</span></span><span>Motion Prompt<small>CREATIVE MOTION ARCHIVE</small></span></a>
+    <a class="logo" href="./" aria-label="Motion Prompt"><span class="logo-mark" aria-hidden="true">M</span><span>Motion Prompt<small>CREATIVE REFERENCE LIBRARY</small></span></a>
     <nav class="top-nav" aria-label="サイト内" data-t-attr="aria-label:navLabel">
       <a class="top-link top-how" href="./" data-t="navGallery">見本</a>
       <a class="top-link" href="found.html" aria-current="page" data-t="navFound">事例</a>
@@ -65,6 +66,8 @@
     </div>
   </section>
 
+  <div class="wrap" aria-hidden="true"><div class="cp-band"><span class="cp-stack">NAME<br>THE<br>MOVE</span><span class="cp-slash"></span><span class="cp-block">Signals from the field</span><span class="cp-chev"></span><span class="cp-meta"><b>Found</b>Examples</span></div></div>
+
   <section id="list" class="f-list wrap" aria-labelledby="list-h">
     <h2 id="list-h" class="sr" data-t="listH">事例の一覧</h2>
     <div id="themes"></div>
@@ -89,6 +92,7 @@
   </section>
 </main>
 
+<div class="cp-hazard" aria-hidden="true"></div>
 <footer class="foot">
   <div class="wrap foot-in">
     <p><strong>Motion Prompt</strong> · MIT License · <span data-t="author">作者</span> <span data-t="authorName">大滝昇平</span>（<a href="https://x.com/showheyohtaki" rel="noopener">@showheyohtaki</a>）</p>

@@ -25,19 +25,20 @@
   var d = document.documentElement, t = null, l = null, m = /[?&]lang=(ja|en)(?:&|$)/.exec(location.search);
   try { t = localStorage.getItem('mp-theme'); l = localStorage.getItem('mp-lang'); } catch (e) {}
   if (m) l = m[1]; /* ?lang= (set when an agent opens the gallery) wins for this visit */
-  if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+  d.setAttribute('data-theme', t === 'light' ? 'light' : 'dark'); /* this fork is dark unless the visitor chose light */
   if (l !== 'ja' && l !== 'en') l = /^ja\b/i.test(navigator.language || 'ja') ? 'ja' : 'en';
   d.lang = l;
 })();
 </script>
-<link rel="stylesheet" href="assets/site.css?v=hud4">
+<link rel="stylesheet" href="assets/site.css?v=cp7">
+<link rel="stylesheet" href="assets/cyber.css?v=cp7">
 </head>
 <body>
 <a class="skip" href="#gallery" data-t="skip">見本の一覧へ移動</a>
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="logo" href="./" aria-label="Motion Prompt"><span class="logo-mark" aria-hidden="true">M<span>▮</span></span><span>Motion Prompt<small>CREATIVE REFERENCE LIBRARY</small></span></a>
+    <a class="logo" href="./" aria-label="Motion Prompt"><span class="logo-mark" aria-hidden="true">M</span><span>Motion Prompt<small>CREATIVE REFERENCE LIBRARY</small></span></a>
     <nav class="top-nav" aria-label="サイト内" data-t-attr="aria-label:navLabel">
       <a class="top-link top-how" href="#how" data-t="navHow">使い方</a>
       <a class="top-link" href="found.html" data-t="navFound">事例</a>
@@ -56,22 +57,26 @@
 
 <main>
   <section class="hero wrap" aria-labelledby="hero-h">
-    <div class="hud-label hud-label-top" aria-hidden="true"><span>◢◢◢</span><b>MOTION / PROMPT</b><small>CREATIVE ARCHIVE // 01</small><span>▰▰▰</span></div>
     <div class="hero-copy">
-      <div class="hero-index" aria-hidden="true"><span>CREATIVE SYSTEM / 01</span><span>● LIBRARY ONLINE</span></div>
       <p class="eyebrow" data-t="eyebrow">AIに頼むための「名前」のライブラリ</p>
       <h1 id="hero-h" data-t-html="h1">AIを<wbr>指揮する<wbr>クリエイティブ<wbr>ディレクターへ</h1>
       <p class="lead" data-t="lead">モーショングラフィックス、カメラワーク、UIパーツ、LP・Webサイトの演出、写真の表現の名前を、動く見本つきで並べました。プロンプトをコピーすれば、動きの仕様と参考実装も一緒に渡せます。</p>
-      <a class="gallery-jump" href="#gallery"><span data-t="searchLabel">見本を探す</span><span aria-hidden="true">↗</span></a>
+      <div class="jump"><a class="gallery-jump" href="#gallery"><span data-t="searchLabel">見本を探す</span><i aria-hidden="true"></i></a></div>
       <dl class="facts">
         <div><dt data-t="factMoves">名前</dt><dd id="fact-count"></dd></div>
         <div><dt data-t="factPacks">パック</dt><dd id="fact-packs"></dd></div>
         <div><dt data-t="factLicense">ライセンス</dt><dd>MIT</dd></div>
       </dl>
     </div>
-    <div class="hero-install">
-      <div class="hardware-sticker sticker-main" aria-hidden="true"><span class="sticker-chevron">///</span><span><b>MOTION SYSTEM</b><small>CREATIVE / REFERENCE</small></span><strong>01</strong><span class="sticker-stripes">/////</span></div>
-      <div class="console-label" aria-hidden="true"><span>ACCESS / CONNECTION</span><span>▰ ▰ ▱</span></div>
+    <div class="cockpit">
+      <svg class="reticle" viewBox="0 0 330 330" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="165" cy="165" r="140" stroke-width="2"/><circle cx="165" cy="165" r="151" stroke-width="5" stroke-dasharray="2 9.86" opacity=".6"/><circle class="spin" cx="165" cy="165" r="112" stroke="#fcee0a" stroke-dasharray="3 6"/><path d="M165 0v44M165 286v44M0 165h44M286 165h44" stroke-width="2"/></svg>
+      <span class="hud hud-tl" aria-hidden="true">SYS://MOTION_PROMPT<br>LINK <b>ONLINE</b></span>
+      <span class="hud hud-tr" aria-hidden="true">ACCESS PORT<br><b>01 / 02</b></span>
+      <span class="hud hud-bl" aria-hidden="true">X 035.67 / Y 139.65</span>
+      <span class="hud hud-br" aria-hidden="true">PWR ▮▮▮▮▮▯▯</span>
+      <span class="neon-sign" aria-hidden="true"><span>名</span><span>前</span><i>屋</i></span>
+      <span class="memo" aria-hidden="true">迷ったら<br>まず名前を探す</span>
+      <div class="hero-install">
       <div class="install">
         <h2 class="install-h" data-t="installSkillH">スキルで導入</h2>
         <p class="install-p" data-t="installSkillP">ターミナルで実行します。入れたあとは、AIに「motion-prompt のライブラリ出して」と頼むと、このギャラリーが開きます。選んで「AIに渡す」を押すと、AIに届きます。</p>
@@ -89,10 +94,13 @@
         </div>
       </div>
     </div>
+    </div>
   </section>
 
+  <div class="wrap" aria-hidden="true"><div class="cp-band"><span class="cp-stack">NAME<br>THE<br>MOVE</span><span class="cp-slash"></span><span class="cp-block">Direct the machine</span><span class="cp-chev"></span><span class="cp-meta"><b>Motion</b>Prompt library</span></div></div>
+
   <section id="gallery" class="gallery" aria-labelledby="gallery-h">
-    <div class="gallery-heading wrap"><div><span class="section-code" aria-hidden="true">02 / CREATIVE ARCHIVE</span><h2 id="gallery-h" data-t="galleryH">見本の一覧</h2></div><span class="hardware-sticker sticker-archive" aria-hidden="true"><span class="sticker-chevron">///</span><span><b>VISUAL ARCHIVE</b><small>SEARCH // SELECT // CREATE</small></span><strong>264</strong></span></div>
+    <div class="gallery-heading wrap"><div><span class="section-code" aria-hidden="true">02 / CREATIVE ARCHIVE</span><h2 id="gallery-h" data-t="galleryH">見本の一覧</h2></div><span class="barcode" aria-hidden="true">MP-ARCHIVE // OPEN ACCESS</span></div>
     <div class="tools">
       <div class="wrap tools-in">
         <div class="chips" id="packs" role="group" aria-label="パックで絞り込む" data-t-attr="aria-label:packFilterLabel"></div>
@@ -119,13 +127,20 @@
     </div>
   </section>
 
+  <div class="wrap" aria-hidden="true"><div class="cp-band cp-cy"><span class="cp-chev"></span><span class="cp-block">See it. Name it. Ship it.</span><span class="cp-check"></span><span class="cp-slash"></span></div></div>
+
+  <div class="deck">
+  <svg class="deck-line" viewBox="0 0 1000 60" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 46H352L384 1H1000" vector-effect="non-scaling-stroke"/></svg>
   <section id="how" class="how wrap" aria-labelledby="how-h">
     <h2 id="how-h" class="sec-h" data-t="howH">使い方</h2>
+    <div class="steps-in">
+    <span class="sticker" aria-hidden="true">名前で<br>頼め！</span>
     <ol class="steps">
       <li><span class="step-n" aria-hidden="true">1</span><h3 data-t="s1h">ライブラリを出してもらう</h3><p data-t="s1p">motion-prompt スキルを入れたAIに「motion-prompt のライブラリ出して」と頼みます。このギャラリーがブラウザで開きます。</p></li>
       <li><span class="step-n" aria-hidden="true">2</span><h3 data-t="s2h">見ながら選ぶ</h3><p data-t="s2p">使いたい見本の「選ぶ」を押します。いくつでも選べます。選んだ物は画面の下に並び、「冒頭のタイトルに」のような一言のメモも書けます。</p></li>
       <li><span class="step-n" aria-hidden="true">3</span><h3 data-t="s3h">AIに渡して、頼む</h3><p data-t="s3p">「AIに渡す」を押すと、選んだ物がAIに届きます。あとは「この動画の冒頭をこんな感じに編集して」と頼みます。このボタンは、AIがライブラリを開いたときに出ます。</p></li>
     </ol>
+    </div>
     <div class="how-more how-more-3">
       <div class="how-col">
         <h3 data-t="skillH">こう話しかけます</h3>
@@ -150,8 +165,10 @@
     <p class="how-own"><span data-t="ownP">ここにあるのは見本です。同じような名前の見本を、自分の分野・自分の言語でも作れます。</span> <a href="https://github.com/showheyohtaki/motion-prompt/blob/main/make-your-own/README.ja.md" data-href-ja="https://github.com/showheyohtaki/motion-prompt/blob/main/make-your-own/README.ja.md" data-href-en="https://github.com/showheyohtaki/motion-prompt/tree/main/make-your-own" rel="noopener" data-t="ownLink">作り方とプロンプト（make-your-own）</a></p>
     <p class="how-own"><span data-t="langsP">名前の一覧は、スペイン語・中国語（簡体字・繁体字）でも読めます。</span> <a href="https://github.com/showheyohtaki/motion-prompt/tree/main/packs" rel="noopener" data-t="langsLink">5言語の一覧（GitHub）</a></p>
   </section>
+  </div>
 </main>
 
+<div class="cp-hazard" aria-hidden="true"></div>
 <footer class="foot">
   <div class="wrap foot-in">
     <p><strong>Motion Prompt</strong> · MIT License · <span data-t="author">作者</span> <span data-t="authorName">大滝昇平</span>（<a href="https://x.com/showheyohtaki" rel="noopener">@showheyohtaki</a>）</p>
